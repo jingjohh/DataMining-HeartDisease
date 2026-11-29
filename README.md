@@ -1,164 +1,133 @@
-
 # Heart Disease Data Mining Framework
 
-Data Mining Project - IT160IU, Fall 2026
+**IT160IU — Data Mining | Fall 2026**
 
-## 1. Project Overview
+A Java-based Data Mining Framework developed using the Weka API for heart disease classification, model improvement, evaluation, and comparison.
 
-This project aims to develop a Data Mining Framework
-for Heart Disease Classification using Java and Weka.
+## Project Overview
 
-The project focuses on:
-- Data preprocessing and exploratory data analysis
-- Classification using multiple machine learning algorithms
-- Model improvement
-- Performance evaluation and comparison
+The framework integrates the following stages:
 
-## 2. Technologies
+- Data preprocessing and preparation
+- Classification using five machine learning algorithms
+- Feature selection and class weighting
+- Stratified 10-fold cross-validation
+- Model performance comparison
+- Model selection and final hold-out evaluation
+- Model serialization and automated testing
 
-- Java (JDK 17+)
+## Technologies
+
+- Java 17
 - Apache Maven
-- Weka API 3.8.7
-- Git & GitHub
+- Weka 3.8.7
+- JUnit 5
+- Git and GitHub
 
-Python may also be used for EDA and visualization.
+## Classification Algorithms
 
-## 3. Classification Algorithms
-
-The following algorithms are planned:
+The framework supports five Weka-based classifiers:
 
 1. J48 Decision Tree
-2. Random Forest
-3. Naive Bayes
-4. OneR
+2. OneR
+3. Random Forest
+4. Naive Bayes
 5. SimpleLogistic
 
-## 4. Project Structure
+## Installation
 
-    data/
-      raw/              # Original dataset
-      processed/        # Processed datasets
+Clone the repository:
 
-    src/
-      main/java/heartdisease/
-        core/           # Shared components
-        preprocessing/  # Step 1
-        classification/ # Step 2
-        improvement/    # Step 3
-        evaluation/     # Step 4
-        Main.java
+`git clone https://github.com/jingjohh/DataMining-HeartDisease.git`
 
-      test/java/heartdisease/
+`cd DataMining-HeartDisease`
 
-    models/             # Saved models
-    results/            # Experiment outputs
+Build and run automated tests:
 
-    pom.xml
-    README.md
-    .gitignore
+`mvn clean test`
 
-## 5. Setup Instructions
+## Running the Framework
 
-### Clone Repository
+**Run cross-validation and model selection:**
 
-    git clone https://github.com/jingjohn/DataMining-HeartDisease.git
+`mvn exec:java -Dexec.mainClass=heartdisease.Main`
 
-    cd DataMining-HeartDisease
+The default input dataset is:
 
-### Check Java and Maven
+`data/processed/heart_disease.arff`
 
-    java -version
-    javac -version
-    mvn -version
+**Run with final test evaluation:**
 
-JDK 17 or newer and Maven are required.
-The project is configured to compile for Java 17.
+`mvn exec:java -Dexec.mainClass=heartdisease.Main -Dexec.args="--final-test"`
 
-### Install Dependencies and Build
+**Specify a custom dataset:**
 
-    mvn clean compile
+`mvn exec:java -Dexec.mainClass=heartdisease.Main -Dexec.args="--data path/to/dataset.arff"`
 
-Maven will automatically download Weka dependencies.
+**Specify separate training and test files:**
 
-### Run the Demo
+`mvn exec:java -Dexec.mainClass=heartdisease.Main -Dexec.args="--train path/to/train.arff --test path/to/test.arff --final-test"`
 
-    mvn org.codehaus.mojo:exec-maven-plugin:3.5.1:java -Dexec.mainClass=heartdisease.Main
+Both CSV and ARFF input files are supported. Absolute and relative paths may be used.
 
-Note: Main.java currently contains a small sample dataset
-for testing Weka integration.
+## Evaluation Protocol
 
-The complete training and evaluation pipeline will be
-implemented during development.
+The default dataset contains 10,000 instances with a binary target variable, `Heart Disease Status`.
 
-## 6. Dataset
+The framework uses:
 
-Dataset: Heart Disease Dataset
+- 80% training data and 20% test data
+- Random seed: 42
+- Stratified 10-fold cross-validation on the training partition
+- 60 integrated model configurations
+- 55 baseline-versus-improvement comparisons
 
-Source:
+Reported evaluation metrics include Accuracy, Precision, Recall, F1-score, ROC-AUC, Confusion Matrix, and training/prediction runtime.
+
+Model selection uses Balanced Accuracy, excluding configurations that predict only one class.
+
+## Experimental Results
+
+The selected configuration was:
+
+**Naive Bayes + Information Gain Top 10 + YesWeight = 4**
+
+Final test results:
+
+| Metric | Value |
+|---|---:|
+| Accuracy | 49.65% |
+| Precision (Yes) | 0.1956 |
+| Recall (Yes) | 0.4875 |
+| F1-score (Yes) | 0.2792 |
+| Balanced Accuracy | 0.4931 |
+| ROC-AUC | 0.4906 |
+
+**Important:** The classification performance remains close to chance-level discrimination. The dataset exhibits weak observed predictor-target relationships, and earlier experiments accessed the same test partition. These limitations should be considered when interpreting the results. The framework is an academic implementation, not a validated clinical prediction system.
+
+## Generated Outputs
+
+**Evaluation results**
+
+- `results/step4_model_comparison.csv`
+- `results/step4_cv_runtime.csv`
+
+**Serialized models**
+
+- `models/NaiveBayes_InfoGain_Top_10_YesWeight_4.model`
+- Baseline and other experiment artifacts
+
+**Automated tests**
+
+- `ModelEvaluatorTest.java`
+- `ModelComparatorTest.java`
+
+## Dataset Source
+
+Heart Disease Dataset — Kaggle
+
 https://www.kaggle.com/datasets/oktayrdeki/heart-disease
 
-Download the dataset and place the CSV file at:
+## Repository
 
-    data/raw/heart_disease.csv
-
-The dataset is excluded from Git.
-Each member must download it separately.
-
-## 7. Team Responsibilities
-
-| Step | Responsibility |
-|------|----------------|
-| Step 1 | Data Preprocessing & EDA |
-| Step 2 | Classification Algorithms |
-| Step 3 | Model Improvement |
-| Step 4 | Model Evaluation & Integration |
-
-All members contribute to the final report.
-
-## 8. Git Workflow
-
-Each member works on their assigned feature branch.
-
-Available branches:
-
-- feature/preprocessing
-- feature/classification-a
-- feature/classification-b
-- feature/improvement
-- feature/evaluation
-
-Workflow:
-
-1. Switch to your assigned branch.
-2. Pull the latest updates.
-3. Implement and test your changes.
-4. Commit and push to your feature branch.
-5. Create a Pull Request to main.
-6. Wait for review before merging.
-
-Do not push directly to main.
-
-## 9. Evaluation
-
-Planned evaluation includes:
-
-- Stratified 10-fold Cross-Validation
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
-- Confusion Matrix
-- Training and Prediction Runtime
-
-Preprocessing must avoid data leakage during evaluation.
-
-## 10. Project Status
-
-Project initialization completed.
-
-Current focus:
-- Dataset preprocessing
-- Classification implementation
-- Model improvement design
-- Evaluation framework development
+https://github.com/jingjohh/DataMining-HeartDisease
