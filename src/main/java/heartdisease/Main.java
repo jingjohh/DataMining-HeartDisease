@@ -247,6 +247,12 @@ public class Main {
             
                 allRuns.add(baseline);
                 baselineRuns.add(baseline);
+
+                // ModelEvaluator.printTimedResults(
+                //         name + " - Baseline (10-fold CV)",
+                //         baseline.timing(),
+                //         trainData
+                //     );
             
                 // ==========================================
                 // EXPERIMENT 1: CFS + BESTFIRST
